@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Palette Maker</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <h1>Palette Maker</h1>
+        <p class="subtitle">Create and edit colour palettes as square PNG grids</p>
+      </header>
+
+      <section class="controls">
+        <div class="control-group">
+          <label for="gridSize">Grid size (n × n)</label>
+          <input type="number" id="gridSize" min="1" max="16" value="8" />
+        </div>
+        <div class="control-group">
+          <label for="imageSize">Image size (px)</label>
+          <input type="number" id="imageSize" min="16" max="4096" step="1" value="512" />
+        </div>
+        <button type="button" id="applyGridBtn" class="btn secondary">Apply grid</button>
+      </section>
+
+      <section class="file-actions">
+        <button type="button" id="loadBtn" class="btn">Load palette</button>
+        <button type="button" id="saveBtn" class="btn" hidden>Save to palette.json</button>
+        <button type="button" id="uploadBtn" class="btn secondary">Upload JSON</button>
+        <button type="button" id="downloadJsonBtn" class="btn secondary">Download JSON</button>
+        <button type="button" id="downloadPngBtn" class="btn primary">Download PNG</button>
+        <input type="file" id="fileInput" accept=".json,application/json" hidden />
+      </section>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <p id="applyHint" class="apply-hint" hidden>Click on a palette block to apply this colour</p>
+
+      <div class="main-layout">
+        <section class="palette-section">
+          <h2>Palette</h2>
+          <div id="paletteGrid" class="palette-grid"></div>
+        </section>
+
+        <aside class="theory-panel">
+          <h2>Colour theory</h2>
+          <p class="theory-hint">Select a block, then click a suggestion to arm a colour.</p>
+          <div id="selectedColor" class="selected-color">
+            <span class="swatch" id="selectedSwatch"></span>
+            <span id="selectedHex">—</span>
+          </div>
+          <div id="suggestions" class="suggestions"></div>
+        </aside>
+      </div>
+    </div>
+
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>
